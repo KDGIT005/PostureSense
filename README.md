@@ -1,7 +1,7 @@
 # PostureSense — AI-Powered Posture Monitoring System
 
 <p align="center">
-  <strong>Real-time posture monitoring with machine learning classification, personal calibration, and intelligent coaching.</strong>
+  <strong>An AI system that watches your posture so you don't have to think about it — built to fix my own slouching habit while coding for hours.</strong>
 </p>
 
 <p align="center">
@@ -10,13 +10,26 @@
   <img src="https://img.shields.io/badge/CV-MediaPipe-green" alt="MediaPipe">
   <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen" alt="Status">
+  <img src="https://img.shields.io/badge/Built%20by-A%20fellow%20slouch-purple" alt="Personal Project">
 </p>
+
+---
+
+## Why I Built This
+
+Like most CS students, I spend 8–10 hours a day hunched over a laptop — coding, debugging, watching lectures, scrolling. Somewhere along the way, "sit up straight" became background noise I'd ignore within five minutes.
+
+Sticky notes didn't work. Reminder apps that buzz every 30 minutes are annoying and get muted. What I actually needed was something that *understood* posture — not a timer that yells at me regardless of whether I'm actually slouching.
+
+So I built **PostureSense**: a webcam-based AI that watches my posture in real-time, learns what *my* good posture looks like, and tells me specifically what's wrong — "your head is drifting forward, tuck your chin" instead of a generic beep.
+
+This is a personal project born out of a personal problem. If it helps other laptop-hunched developers too, even better.
 
 ---
 
 ## What It Does
 
-PostureSense uses your webcam and AI to monitor your sitting posture in real-time. Unlike rule-based systems, it uses **trained machine learning models** to understand posture and provides **specific, actionable coaching** instead of generic alerts.
+PostureSense uses your webcam and machine learning to monitor your sitting posture in real-time. Unlike rule-based systems, it uses **trained ML models** to understand posture and gives **specific, actionable coaching** instead of generic alerts.
 
 ### Key Features
 
@@ -81,7 +94,7 @@ Two scikit-learn models work together:
 1. **Random Forest** (primary) — Classifies posture as Good / Fair / Poor with confidence scores
 2. **One-Class SVM** (personalization) — Trained on *your* good posture during calibration, detects deviations
 
-The system ships with a **pre-trained synthetic model** so it works immediately — no calibration required.
+The system ships with a **pre-trained synthetic model**, so it works immediately — no calibration required.
 
 ### Coaching Engine
 Instead of generic "Fix your posture!", the coach analyzes *which* features are off and gives targeted advice:
@@ -120,7 +133,7 @@ scipy>=1.10.0
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/PostureSense.git
+   git clone https://github.com/KDGIT005/PostureSense.git
    cd PostureSense
    ```
 
@@ -221,7 +234,7 @@ Sessions are automatically saved to `data/sessions/` as JSON files containing:
 - Coaching tips given during the session
 - Alert count and calibration status
 
-After multiple sessions, the system shows **trend analysis** (improving / stable / declining).
+After multiple sessions, the system shows **trend analysis** (improving / stable / declining) — so over a few weeks, you can actually *see* if your posture is getting better.
 
 Session logging can be disabled with `--no-session-log` or in `config.py`.
 
@@ -258,9 +271,19 @@ pytest tests/ -v
 
 ---
 
+## Roadmap / Ideas
+
+A few things I'm considering for future iterations:
+- Posture history dashboard (web-based, charts over weeks/months)
+- Desk stretch reminders integrated with fatigue detection
+- Multi-monitor camera angle support
+- Lightweight background mode (system tray)
+
+---
+
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on setting up the development environment, coding style, and submitting pull requests.
+This started as a personal project to solve my own desk-posture problem, but contributions, issues, and ideas are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on setting up the development environment, coding style, and submitting pull requests.
 
 ---
 
